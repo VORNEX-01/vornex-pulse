@@ -1,9 +1,12 @@
 {
-  "name": "squeeze-club-hero",
+  "name": "vornex-pulse",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "VORNEX PULSE — an interactive 3D sparkling fruit soda experience.",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "preview": "npx serve ."
   },
   "dependencies": {
     "three": "0.180.0"

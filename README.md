@@ -1,27 +1,54 @@
-# Squeeze Club Hero
+# VORNEX PULSE
 
-[Download the standalone HTML](https://github.com/madebysourasith-sudo/squeeze-club-hero/releases/latest/download/index.html) and open it in a browser. The entire hero runs offline, including the 3D models, fonts and effects.
+**Real Fruit. Relentless Fizz.**
 
-![Yuzu Pop with a chilled can, sliced citrus and ice](preview.jpg)
+VORNEX PULSE is an immersive beverage storefront concept built around three sparkling fruit flavors: Yuzu, Peach and Lime. The experience combines a real-time 3D product scene, expressive motion design and a fully interactive concept shop.
 
-## Try it
+## Experience
 
-- Drag the can to tilt it and watch the condensation move.
-- On desktop, take the browser out of full screen and shake the window left and right to pop the tab. Dragging the can only tilts it.
-- Use the arrow keys or open **Flavors** to try Yuzu, Peach and Lime.
-- Hover over the shop button for liquid ripples and drips. Turn on **FX** for sound.
+- Explore three flavor identities with live color and copy transitions.
+- Inspect a detailed 3D can with fruit, ice, condensation, liquid and carbonation effects.
+- Interact with the product scene using pointer, touch and keyboard controls.
+- Open the flavor guide and brand story.
+- Add six-packs to a persistent local cart, adjust quantities and review a demo checkout.
+- Enable optional sound effects.
+- Enjoy responsive layouts, reduced-motion support and a still-image fallback when WebGL 2 is unavailable.
 
-The intro plays once per session. Reduced motion skips the intro and shake effects. Browsers without WebGL 2 use a still can. The shopping cart is a local demo and never submits orders.
+## Technology
 
-## Edit and rebuild
+- JavaScript ES modules
+- Three.js
+- WebGL 2
+- esbuild
+- CSS animations and responsive layouts
 
-Use Node.js 20 or newer. Edit `shell.html`, `style.css` and the JavaScript modules starting at `main.js`. Run the following from the repository root.
+## Run locally
 
-```sh
+Requires Node.js 20 or newer.
+
+```bash
 npm install
 npm run build
+python -m http.server 4173
 ```
 
-The build embeds the assets and scripts into `index.html`. Only that file is needed to run or host the hero. The Three.js, Bangers and Outfit license notices are in `assets/` and included in the HTML.
+Open `http://localhost:4173`.
 
-[Full Squeeze Club project](https://github.com/madebysourasith-sudo/squeeze-club)
+The build creates a self-contained `index.html` with bundled scripts, fonts, textures and 3D assets. The generated page can be hosted as a static site.
+
+## Project structure
+
+- `shell.html` — semantic page structure and loading experience
+- `style.css` — visual system, responsive behavior and motion
+- `main.js` — flavor navigation, cart and storefront interactions
+- `journey.js` and supporting modules — Three.js scene and product effects
+- `assets/` — textures, models, fonts and third-party license notices
+- `build.mjs` — standalone HTML build pipeline
+
+## Demo scope
+
+This is a front-end concept experience. The cart is stored locally in the browser; checkout does not process payments or submit real orders. No production inventory, payment or fulfillment service is connected.
+
+## Attribution
+
+VORNEX PULSE is a branded adaptation of the original Squeeze Club Hero project by [madebysourasith-sudo](https://github.com/madebysourasith-sudo/squeeze-club-hero). The original 3D scene, source modules and included assets have been retained and adapted. Their original notices and third-party font/Three.js license files remain in `assets/`. This repository does not claim authorship of the upstream work or grant rights beyond those provided by the respective rights holders.

@@ -379,3 +379,11 @@ html,body{overscroll-behavior:none}
 #content .story-head em{color:#df420d}
 #content .story-photo{display:block;width:100%;height:auto;border-radius:22px}
 @media(max-width:365px){#content .choice{padding:10px;gap:8px}}
+
+/* VORNEX PULSE brand system */
+.eyebrow{font-size:clamp(10px,calc(var(--u)*.92),15px);font-weight:850;letter-spacing:.2em;margin:0 0 1.05em .12em;opacity:.72}
+#home span{font-size:.92em;letter-spacing:.055em;line-height:.82}
+#content .story-kicker{font-size:11px;letter-spacing:.2em;font-weight:850;margin:22px 0 0;opacity:.68}
+#content .story-head{max-width:9em}
+#summary{white-space:normal;max-width:28em;line-height:1.22}
+@media(max-aspect-ratio:1/1){.eyebrow{font-size:clamp(10px,2.2vw,13px);margin:0 0 .75em}.intro{padding-top:11.5dvh}}

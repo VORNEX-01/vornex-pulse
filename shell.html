@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffdf32">
-<title>Squeeze Club — Sparkling Fruit Soda</title>
-<meta name="description" content="Meet the Squeeze Club lineup. Pick your favorite sparkling fruit soda from Yuzu Pop, Peach Pop, and Lime Pop.">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="VORNEX PULSE">
+<title>VORNEX PULSE — Sparkling Fruit, Reimagined</title>
+<meta name="description" content="Meet VORNEX PULSE: a vivid, interactive 3D soda experience. Explore Yuzu, Peach and Lime sparkling fruit blends.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='54' font-size='55'%3E🍋%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="Squeeze Club — Yuzu Pop!">
-<meta property="og:description" content="Discover three sparkling fruit sodas through a playful 3D hero.">
+<meta property="og:title" content="VORNEX PULSE — Real Fruit. Relentless Fizz.">
+<meta property="og:description" content="Explore a playful 3D beverage experience, three fruit-led flavors and an interactive concept store.">
 <!--css-->
 <script>
 ;(()=>{
  const root=document.documentElement
  if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||scrollY>4)return
- try{if(sessionStorage.getItem('sc-hero-pressure-v1'))return}catch{}
+ try{if(sessionStorage.getItem('vornex-pulse-pressure-v1'))return}catch{}
  root.classList.add('charging')
  // Fail open even if the main bundle never runs.
  setTimeout(()=>root.classList.remove('charging'),7500)
@@ -46,7 +48,7 @@
     <div class="up-word up-right">Pressure!</div>
     <div class="up-gas"></div>
   </div>
-  <div class="up-count" role="progressbar" aria-label="Loading Squeeze Club" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="up-count" role="progressbar" aria-label="Loading VORNEX PULSE" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <svg viewBox="0 0 400 200" aria-hidden="true">
       <defs>
         <text id="up-digit" x="200" y="153" text-anchor="middle">0%</text>
@@ -60,10 +62,10 @@
 </div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <button id="sfx" aria-label="Sound effects" aria-pressed="false" title="Enable sound effects">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="hear" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></g></svg><span>FX off</span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="hear" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></g></svg><span>Sound off</span>
 </button>
 <main>
-<section id="top" class="hero" aria-label="Squeeze Club">
+<section id="top" class="hero" aria-label="VORNEX PULSE">
   <div class="art" aria-hidden="true">
     <div class="sunlight"></div>
 
@@ -71,7 +73,7 @@
     <svg class="swoop" viewBox="0 0 88 100"><path d="M5 63Q47 45 61 4Q66 0 66 7Q53 54 8 68Q0 69 5 63M4 91Q43 80 62 51Q67 47 66 54Q50 87 8 97Q-1 97 4 91"/></svg>
   </div>
   <header>
-    <button id="home" aria-label="Squeeze Club home">
+    <button id="home" aria-label="VORNEX PULSE home">
       <svg viewBox="0 0 105 105" aria-hidden="true">
         <g stroke="currentColor" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 68C22 42 62 14 89 39C92 43 103 42 98 55C96 59 94 59 94 64C87 94 48 111 29 91C26 88 18 92 16 82Q14 74 20 68ZM61 29L53 15M19 38L10 30M14 51L4 52M28 30L24 21"/>
@@ -79,7 +81,7 @@
         <path d="M49 56Q51 50 57 54M69 49L73 45M52 64Q66 64 76 56M58 64Q72 83 74 59" stroke-width="4"/>
         </g>
       </svg>
-      <span>Squeeze<br>Club</span>
+      <span>VORNEX<br>PULSE</span>
     </button>
     <nav aria-label="Main">
       <button data-panel="flavors" aria-haspopup="dialog">Flavors</button>
@@ -89,8 +91,9 @@
   </header>
   <div class="intro waiting">
     <h1><span class="sr">Yuzu Pop!</span><svg id="type" viewBox="0 0 575 540" aria-hidden="true"></svg></h1>
-    <p id="summary">Sparkling yuzu soda with real fruit.</p>
-    <button class="pill" id="shop" aria-haspopup="dialog">Shop the 6-pack<svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
+    <p class="eyebrow" id="eyebrow">VORNEX PULSE / FLAVOUR 01</p>
+    <p id="summary">Real fruit. Relentless fizz.</p>
+    <button class="pill" id="shop" aria-haspopup="dialog">Explore the 6-pack<svg viewBox="0 0 40 40"><use href="#arrow"/></svg></button>
   </div>
   <div id="shake">
     <span>Tilt me!</span>

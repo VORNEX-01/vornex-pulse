@@ -4,9 +4,9 @@ import { heroType } from './lettering.js'
 import { createScene } from './journey.js'
 const $=s=>document.querySelector(s)
 const flavors=[
- {name:'Yuzu',sun:'#ffcf08',ink:'#00380a',color:'#e9fc05',copy:'A little tart, a little floral. Yuzu brings a bright citrus bite that lingers after the bubbles fade.'},
- {name:'Peach',sun:'#ffacc8',ink:'#57142c',color:'#ffafc9',copy:'Soft peach sweetness meets a sharp burst of fizz. Best enjoyed ice cold, preferably in the sun.'},
- {name:'Lime',sun:'#b5fbc7',ink:'#003c32',color:'#aafbad',copy:'Fresh lime up front, a hint of peel at the finish. Pour it over a mountain of crushed ice.'}
+ {name:'Yuzu',sun:'#ffcf08',ink:'#00380a',color:'#e9fc05',copy:'A sharp citrus opening, delicate floral notes and a clean, electric finish. Built for the first sip.'},
+ {name:'Peach',sun:'#ffacc8',ink:'#57142c',color:'#ffafc9',copy:'Ripe peach character meets a crisp sparkling lift. Soft at first, bright at the finish.'},
+ {name:'Lime',sun:'#b5fbc7',ink:'#003c32',color:'#aafbad',copy:'Fresh-cut lime, aromatic zest and a dry, refreshing snap. The cleanest kind of energy.'}
 ]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const portrait=matchMedia('(max-aspect-ratio:1/1)')
@@ -34,7 +34,8 @@ function select(i,direction=1){
   document.body.style.setProperty('--ink',flavor.ink)
   $('meta[name=theme-color]').content=flavor.sun
   $('h1 span').textContent=name+' Pop!'
-  const copy=current===1?'Sparkling soda with real peach.':'Sparkling '+name.toLowerCase()+' soda with real fruit.'
+  const copy=['Bright citrus. Botanical lift. A clean, electric finish.','Ripe peach. Crisp bubbles. A softer kind of energy.','Fresh lime. Aromatic zest. An unmistakably sharp finish.'][current]
+  $('#eyebrow').textContent='VORNEX PULSE / FLAVOUR 0'+(current+1)
   type.set(name.toUpperCase(),copy,direction)
   $('#counter').textContent='0'+(current+1)+' / 03'
   $('#live').textContent=name+' Pop! Flavor '+(current+1)+' of 3.'
@@ -74,7 +75,7 @@ let cart=[],quantity=1,product=0
 const single=i=>flavors.map((_,j)=>i===j?6:0)
 const valid=x=>x&&Number.isInteger(x.n)&&x.n>0&&x.n<=999&&Array.isArray(x.mix)&&x.mix.length===3&&x.mix.every(v=>Number.isInteger(v)&&v>=0)&&x.mix.reduce((a,b)=>a+b,0)===6
 try{
- const saved=JSON.parse(localStorage.getItem('squeeze-hero-cart-v1'))
+ const saved=JSON.parse(localStorage.getItem('vornex-pulse-cart-v1'))
  if(Array.isArray(saved)){
    if(saved.length===3&&saved.every(Number.isInteger))cart=saved.map((n,i)=>({n,mix:single(i)})).filter(valid)
    else cart=saved.filter(valid)
@@ -83,7 +84,7 @@ try{
 const total=()=>cart.reduce((a,b)=>a+b.n,0)
 function sync(){
  $('#count').textContent=total()
- try{localStorage.setItem('squeeze-hero-cart-v1',JSON.stringify(cart))}catch{}
+ try{localStorage.setItem('vornex-pulse-cart-v1',JSON.stringify(cart))}catch{}
 }
 // Retain a single undo point while the cart stays open.
 let previous,notice=''
@@ -139,7 +140,7 @@ function openPanel(key){
  if(key!=='cart')clearNotice()
  const swapping=dialog.open
  const f=flavors[product]
- const headings={flavors:'Pick your pop!',story:'Our story',shop:f.name+' Pop!',cart:'Your cart ('+total()+')',checkout:'Demo checkout'}
+ const headings={flavors:'Choose your frequency',story:'The VORNEX formula',shop:f.name+' Pop!',cart:'Your cart ('+total()+')',checkout:'Concept checkout'}
  $('#panel-title').textContent=headings[key]
  let html=''
  if(key==='flavors'){
@@ -148,10 +149,10 @@ function openPanel(key){
     '<button class="item choice" data-flavor="'+i+'" aria-pressed="'+(current===i)+'" style="background:'+item.color+';color:'+item.ink+'">'+mascot(i)+
     '<span><strong>'+item.name+' Pop!</strong><small>'+notes[i]+'</small></span>'+arrow+'</button>').join('')
  }else if(key==='story'){
-  html='<img class="story-photo" alt="The Squeeze Club fruit mascots making soda" src="'+media.table+'">'+
-    '<h3 class="story-head">It started with a <em>splash!</em></h3>'+
-    '<p>We started Squeeze Club with a bowl of yuzu and a very noisy soda maker. The first batch fizzed all over the kitchen.</p>'+
-    '<p>The next one made it to the table. Soon our friends were showing up with peaches and limes to see what else we could squeeze into a glass.</p>'+pill('Explore flavors','flavors')
+  html='<img class="story-photo" alt="VORNEX PULSE fruit soda concept imagery" src="'+media.table+'">'+
+    '<h3 class="story-head">Fruit first. <em>Fizz forward.</em></h3>'+
+    '<p>VORNEX PULSE is a concept beverage identity built around real-fruit character, vivid color and the unmistakable energy of sparkling refreshment.</p>'+
+    '<p>Three distinct flavor directions — Yuzu, Peach and Lime — each with its own personality, palette and sensory point of view.</p>'+pill('Explore flavors','flavors')
  }else if(key==='shop'){
   html='<div class="product" style="background:'+f.color+'">'+mascot(product)+'</div><p>'+f.copy+'</p><div class="row"><div>6-pack · $'+PRICE+'<small>6 × 355 mL cans</small></div>'+stepper(quantity)+'</div>'+pill('Add to cart · $'+PRICE*quantity,'add')
  }else if(!total()){
@@ -165,7 +166,7 @@ function openPanel(key){
     return '<div class="line"><div class="item">'+mascot(plain<0?mix.indexOf(Math.max(...mix)):plain)+'<span>'+name+'<small><span class="units">'+n+'</span> × '+details+'</small></span><span class="line-total" style="margin-left:auto">$'+PRICE*n+'</span></div>'+(review?'':'<div class="row">'+stepper(n,i)+'<button class="link" data-remove="'+i+'">Remove</button></div>')+'</div>'
   }).join('')
   html+='<div class="row"><strong>Subtotal</strong><strong>$'+(PRICE*total())+'</strong></div>'
-  html+=review?'<p>This is a concept store. No payment will be collected and no order will be placed.</p>'+pill('Back to cart','cart'): '<button class="link" data-action="flavors">Keep shopping</button>'+pill('Demo checkout','checkout')
+  html+=review?'<p>This is an interactive concept checkout. No payment is collected and no order is submitted.</p>'+pill('Back to selection','cart'): '<button class="link" data-action="flavors">Keep shopping</button>'+pill('Review concept order','checkout')
  }
  $('#content').innerHTML=html
  if(!swapping)dialog.showModal()
