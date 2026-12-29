@@ -45,10 +45,3 @@ The build creates a self-contained `index.html` with bundled scripts, fonts, tex
 - `assets/` — textures, models, fonts and third-party license notices
 - `build.mjs` — standalone HTML build pipeline
 
-## Demo scope
-
-This is a front-end concept experience. The cart is stored locally in the browser; checkout does not process payments or submit real orders. No production inventory, payment or fulfillment service is connected.
-
-## Attribution
-
-VORNEX PULSE is a branded adaptation of the original Squeeze Club Hero project by [madebysourasith-sudo](https://github.com/madebysourasith-sudo/squeeze-club-hero). The original 3D scene, source modules and included assets have been retained and adapted. Their original notices and third-party font/Three.js license files remain in `assets/`. This repository does not claim authorship of the upstream work or grant rights beyond those provided by the respective rights holders.
